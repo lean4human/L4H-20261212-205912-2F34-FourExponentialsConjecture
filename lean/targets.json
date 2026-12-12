@@ -31,8 +31,8 @@
         "locator": "Einführung in die transzendenten Zahlen (Springer, 1957), chapter V, end of section 4, Einige offene Fragestellungen, p. 138, problem 1.",
         "path": "README.md",
         "prior_credit": "Theodor Schneider posed the logarithmic form. K. Ramachandra restated it in terms of common algebraic points and proved a result covering the six-exponential case. Michel Waldschmidt records the early references to Serge Lang and K. Ramachandra and gives the equivalent four-exponential statement. The Formal Conjectures authors supplied a matching Lean formulation.",
-        "revision": "45f5684aafd2f667083f65c2c0b1898ae854e5a6",
-        "sha256": "919398753b5883d7d0d713676f63f302f502af8a653fd2cce25d1a1f24d5577c"
+        "revision": "d2b776e2a6b1d3e5648cef37dfa7c42f087b0e69",
+        "sha256": "4a6facfbd85a47d5b77c252de86b99194fe75823b8b8d26e77173c6badf0a094"
       },
       "state": "preparing",
       "target_digest": "f2039852f07668a0720f8e03a65f4f1b77dfcf7ac8b53bf8e3501f2fbcdf3642"
