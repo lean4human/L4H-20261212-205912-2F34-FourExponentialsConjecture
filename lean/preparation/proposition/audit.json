@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "复数允许负实部与非零虚部。两对可相同。",
+      "clause": "en-domain",
+      "conclusion": "任取两个满足后续前提的复数对，再寻见证。",
+      "definitions": "Fin 2 → ℂ 的值是以 0、1 为下标的有序复数对。",
+      "dependencies": "冻结文件通过 import Mathlib 使用 Fin 2 和 ℂ。每个 Fin 2 → ℂ 函数由它在 0、1 处的两个复数值唯一确定，任意有序复数对也唯一确定这样的函数。Waldschmidt 猜想 3.7 的下标是 1、2。将行列下标各减一得到冻稿的 0、1，四个交叉乘积及其指数值逐项保留。",
+      "hypotheses": "定义域先给定，两个独立性条件随后作为蕴含式前提。",
+      "nonvacuity": "(1,i) 是满足后续独立性条件的复数对。",
+      "quantifiers": "所有两组各含两个元素的复数对都被外层 ∀ 量化。",
+      "scope_and_credit": "英文定义域对应 Waldschmidt 猜想 3.7 的 complex numbers，索引由 1、2 重标为 0、1。 https://arxiv.org/pdf/math/0312440v2#page=24",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "同对内零坐标和有理倍数不合格，两对相同仍可合格。",
+      "clause": "en-independence",
+      "conclusion": "只有同时满足两个前提的输入才需要提供超越性见证。",
+      "definitions": "LinearIndependent ℚ 表示仅零有理系数关系使线性组合为零。",
+      "dependencies": "Mathlib 的 LinearIndependent 与复数上的有理数标量作用。",
+      "hypotheses": "需要 LinearIndependent ℚ x 和 LinearIndependent ℚ y 两个前提同时成立。",
+      "nonvacuity": "x=y=(1,i) 同时满足两个前提。",
+      "quantifiers": "每个任取的 x、y 分别满足各自的独立性前提。",
+      "scope_and_credit": "与 Waldschmidt 猜想 3.7 两处 Q-linearly independent 一致，对应 Schneider 的两个非有理对数比。 https://arxiv.org/pdf/math/0312440v2#page=24",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对角下标允许，见证无需唯一，格子重复值或等于 1 的单项均允许。",
+      "clause": "en-conclusion",
+      "conclusion": "四项至少一项超越。全称命题的否证要求一个合格输入使四项均代数。",
+      "definitions": "Complex.exp (x i * y j) 是两个指定复数的乘积取指数。Transcendental ℚ 表示不存在使其为根的非零有理系数多项式。",
+      "dependencies": "Mathlib 的复数乘法、Complex.exp 与 Transcendental。",
+      "hypotheses": "适用两个数对各自在 ℚ 上线性无关的前提。",
+      "nonvacuity": "例如 x=y=(1,i) 时第 (0,0) 格是 e，属于已知超越的实例。",
+      "quantifiers": "在固定合格的 x、y 后存在 i、j，各自在 Fin 2 中取值。",
+      "scope_and_credit": "四项取一对应 Waldschmidt 猜想 3.7，也经对数代入给出 Schneider 第 1 题的 δ。 https://arxiv.org/pdf/math/0312440v2#page=24",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "复数域不限制为实数、正数或代数数。通过前提的坐标自动非零。",
+      "clause": "zh-domain",
+      "conclusion": "两对通过各自前提后共同确定四个指数输入。",
+      "definitions": "两个 Fin 2 → ℂ 函数分别给出 x₀、x₁ 与 y₀、y₁。",
+      "dependencies": "Fin 2 提供下标 0、1，ℂ 给出各位置的取值域。任取中文题面中的四个复数，令 x(0)=x₀、x(1)=x₁、y(0)=y₀、y(1)=y₁，就唯一确定两个函数。反过来读取这四个函数值即可还原原来的四个复数。这个一一对应保证外层全称量词覆盖题面所说的任意两对复数，后续两个 LinearIndependent ℚ 前提分别约束各对。",
+      "hypotheses": "这里只给复数定义域，下一句各自施加线性无关。",
+      "nonvacuity": "令 x 和 y 都取复数对 (1, I)，其中 I 是虚数单位。若有理数 a、b 满足 a·1 + b·I = 0，取实部得 a = 0，取虚部得 b = 0，因此这对复数在 ℚ 上线性无关。两个前提分别检验 x 和 y 各自的有理线性关系，所以同一个数对可以同时满足两个前提。",
+      "quantifiers": "「设」所引四个复数均为任取量，两对由 Lean 的外层 ∀ 绑定。",
+      "scope_and_credit": "中文「设」与固定上游及 Waldschmidt 的复数全称陈述相符。 https://arxiv.org/pdf/math/0312440v2#page=24",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许 x 与 y 重合，允许每对在复数域上线性相关，因为标量基域是 ℚ。",
+      "clause": "zh-independence",
+      "conclusion": "两个条件一起触发四项中至少有一项超越的要求。",
+      "definitions": "「在 ℚ 上线性无关」逐对排除非平凡有理系数关系。",
+      "dependencies": "Mathlib 的 LinearIndependent ℚ。",
+      "hypotheses": "「各自」对应 Lean 中分别对 x 和 y 提出的两个线性无关条件。",
+      "nonvacuity": "(1,i) 的有理线性关系经分离实虚部只有零解。",
+      "quantifiers": "对给定的两个数对分别成立。",
+      "scope_and_credit": "两个有理线性无关前提分别对应 Schneider 的非有理比和 Waldschmidt 的两个独立数对。 https://link.springer.com/content/pdf/bbm:978-3-642-94694-3/1#page=2 https://arxiv.org/pdf/math/0312440v2#page=24",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两下标可相同，四格按下标计数，数值可重复。指数的周期性由对数换元中的正整数缩放处理。",
+      "clause": "zh-conclusion",
+      "conclusion": "证明给出每个合格格子的超越项，否证给出一个四项均代数的合格格子。",
+      "definitions": "取乘积后使用复指数，超越性相对于 ℚ。",
+      "dependencies": "Mathlib 的 Fin 2、复指数及 Transcendental ℚ。",
+      "hypotheses": "两个数对均满足各自的有理线性无关条件。",
+      "nonvacuity": "x=y=(1,i) 时即使两个非对角值相同，(0,0) 格仍为超越数 e。",
+      "quantifiers": "「至少有一个」对应两个下标 i、j 的存在量词，各自的取值范围为 0、1。",
+      "scope_and_credit": "中文结论覆盖 Schneider 第 1 题的普遍真假问题及 Waldschmidt 猜想 3.7 的四项取一结论。 https://link.springer.com/content/pdf/bbm:978-3-642-94694-3/1#page=2 https://arxiv.org/pdf/math/0312440v2#page=24",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "76569e9bbe1d349a7eff1fa625f3a61e03599bcbb55715da13d25c3f9dd2cee6",
+  "repository": "lean4human/L4H-20261212-205912-2F34-FourExponentialsConjecture",
+  "reviewer_operation": "site-review-SQO6rcR4wHbRkWCPp0dAKD3Y5PxgLxpqnAiz6YAbBQI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原书第 1 题只问 δ 在给定条件下是否必然超越。证明 P 给出肯定答案，证明 ¬P 则在经典逻辑下等价于给出两个各自在 ℚ 上线性无关的复数对，所有四项均代数。正向代入和反向整数缩放给出两种语言的冻稿与原问之间双向的反例转换，因此同时保持证明和否证的验收范围。Ramachandra 的印刷页 88 将同一个主张重述为当 a 不属于 ℚ 时，e^z 和 e^(az) 的共同代数点空间的维数至多为一。 https://link.springer.com/content/pdf/bbm:978-3-642-94694-3/1#page=2 https://doi.org/10.4064/aa-14-1-73-88\n\n同版管理详情 content.references[0] 的 origin 归 Theodor Schneider 与 1957 年，对应 Springer 书目信息及印刷页 138。references[1] 为 Waldschmidt 的 arXiv v2，页 24 猜想 3.7，版本日期 2004-01-24，与 open-as-of 相符。该段将本题归于 Schneider 并列出 Lang 1966 年书第二章第一节、Lang 1971 年论文第 638 页及 Ramachandra 1968 年第四节。 https://link.springer.com/content/pdf/bbm:978-3-642-94694-3/1#page=2 https://arxiv.org/pdf/math/0312440v2#page=24\n\ncontent.references[2] 对应 Ramachandra 1968 年第 86 页定理 2 和第 87–88 页第四节。第四节中取 n=2 的三乘二结果保证六项中至少一项超越，增加了一个与另两个独立的对数，故只支持相邻的六指数定理。页 88 把两乘二对应的维数上界列为 Schneider 猜想。当前普通引文角色准确。 https://doi.org/10.4064/aa-14-1-73-88\n\ncontent.references[3] 所引 Bustos-Gajardo、Fokkink、Yassawi 预印本 2510.01440v3 是 arXiv 版本历史所列最新版本，上传日期为 2026-08-08。摘要和第 1–2 页定理 1 给出无条件的高斯整数 Cobham 定理。对模长大于 1、乘法独立且至少一个不是整数的根的两个高斯整数底数，同时自动的配置当且仅当最终周期。第 3 页第 2.2 节说明该证明使用生成乘法群中单位元非孤立这一较弱事实。论文解决 Hansel–Safer 的最终周期性猜想，早先他们在四指数猜想前提下得到的是相对稠密性。该论文提供应用背景，未给出本题全称命题的证明或反例。 https://arxiv.org/pdf/2510.01440v3#page=1 https://arxiv.org/abs/2510.01440\n\ncontent.references[4] 是固定上游的形式化表述，原文件有 sorry。复核同版五条引文均符合各自范围，未发现应标为 written-proof 或 prior-solution 的引文。form=open-question 及 targetRegistration.kind=open-question 与 Schneider 原书编号问题相符。 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/Exponentials.lean#L32-L41\n\n固定管理详情 revision 3 与审核坐标一致。冻结 Target.lean 字节的 SHA-256 与 targetDigest 一致，正文与管理详情 leanStatement 一致。KaTeX 0.19.1 对冻结 README 的中英文题面各 7 处公式、假设各 4 处公式执行严格 HTML 和 MathML 渲染，22 处全部通过。复核下标、成员关系、复数和有理数的双线体、下标集合以及指数函数，四个字段均与管理详情的相应翻译一致。",
+  "source_digest": "4a6facfbd85a47d5b77c252de86b99194fe75823b8b8d26e77173c6badf0a094",
+  "target_id": "proposition"
+}
