@@ -24,6 +24,30 @@
           "value": "该猜想检验两个有理线性无关复数对的交叉乘积取指数后，是否至少有一个值超越。若猜想成立，行和列分别有理线性无关的二阶代数数对数矩阵必为满秩。"
         }
       },
+      "review": {
+        "boundary_cases": "线性无关已经排除同对中的零坐标、相等坐标和有理倍数。两对之间可重合，允许 i=j，四个指数也可重复。复指数非零，个别值可等于 1。原式隐含 β、γ 非零以使对数有定义，且 α ≠ 0,1。反例按正整数开方的办法选到避开 1 的底数与主值对数，保留全代数及两处有理线性无关。",
+        "correspondence": {
+          "conclusion": "按 x=(A,C)、y=(1,B/A) 代入时，四个值是 α、β、γ、δ。前三个已知代数，因此至少一项超越等价于 δ 超越。",
+          "correspondence": "反向假设一个合格的格子四项全代数。取足够大的正整数 N，设 zᵢⱼ=xᵢyⱼ/N，使每个格子的虚部绝对值小于 π。各 zᵢⱼ 非零，且 exp(zᵢⱼ) 的 N 次幂是原代数值，故仍代数。令 (A,B,C)=(z₀₀,z₀₁,z₁₀)。这些是相应指数值的对数，甚至可取主值。exp(A) ≠ 0,1，B/A=y₁/y₀ 与 C/A=x₁/x₀ 都不属于 ℚ，且 BC/A=z₁₁。于是 exp(BC/A) 代数，给出 Schneider 原问的反例。反过来，任何原问反例按上述代入构成冻结目标的反例。",
+          "definitions": "令 A、B、C 分别为 α、β、γ 的复对数，也就是指数等于给定底数的复数。底数 α、β、γ 为代数数，且对数存在蕴含底数非零。Lean 用 Fin 2 → ℂ 表示有两个位置的复数对，用 Complex.exp 表示复指数，用 Transcendental ℚ 表示在有理数域上非代数。",
+          "hypotheses": "A ≠ 0，B/A ∉ ℚ 且 C/A ∉ ℚ，等价于 (A,C) 和 (1,B/A) 各自在 ℚ 上线性无关。两个独立性前提分别约束两个数对。",
+          "reviewer": "site-review-SQO6rcR4wHbRkWCPp0dAKD3Y5PxgLxpqnAiz6YAbBQI",
+          "scope": "本条是原书第 1 题的普遍真假问题。原书相邻各题、上游文件另列的二和三的幂特例、六指数定理与高斯整数上的 Cobham 定理均是不同命题。Waldschmidt 第 24 页紧邻猜想的段落还给出精确的二阶矩阵等价式。 https://arxiv.org/pdf/math/0312440v2#page=24",
+          "source_statement": "Theodor Schneider, Einführung in die transzendenten Zahlen, Springer 1957, 第五章第四节末 Einige offene Fragestellungen，印刷页 138 第 1 题。原句转写（分式改为线性记法）为 “Es seien α, β, γ algebraische Zahlen und α ≠ 0, 1 sowie (log β)/(log α) und (log γ)/(log α) irrational. Es ist δ = exp ((log β log γ)/(log α)) auf Transzendenz zu untersuchen.” Michel Waldschmidt 在 Open Diophantine Problems 的 arXiv:math/0312440v2，第 24 页猜想 3.7 写道 “Let x₁, x₂ be two Q-linearly independent complex numbers and y₁, y₂ also two Q-linearly independent complex numbers. Then at least one of the four numbers exp(xᵢyⱼ) (i = 1, 2, j = 1, 2) is transcendental.” 冻稿采用后一个等价表述并从 0 编号。 https://link.springer.com/content/pdf/bbm:978-3-642-94694-3/1#page=2 https://arxiv.org/pdf/math/0312440v2#page=24"
+        },
+        "dependencies": "冻结文件导入 Mathlib，并用复数、Complex.exp、LinearIndependent、Transcendental 与 Fin 2 定义闭合 Prop。声明与固定上游 9bc65daced6ad17f08f3fada894af359ce75c38b 第 38–40 行的类型一致，复指数显式写为 Complex.exp。上游第 41 行使用 sorry，声明仅为形式化来源。冻结命题不引用文献定理作为假设。 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/Exponentials.lean#L32-L41",
+        "domains": "x、y 都遍历 Fin 2 → ℂ，每个坐标可为任意复数。两个线性无关条件及超越性的基域都是 ℚ。两个见证下标分别遍历 Fin 2，独立取 0 或 1。",
+        "evidence": {
+          "audit_sha256": "ee85e9ea9f2caa89353bf130fe65c6fb79ca9fcfdef559c108afa1509d53be85",
+          "owner_pull_request": 1,
+          "proposal_sha256": "76569e9bbe1d349a7eff1fa625f3a61e03599bcbb55715da13d25c3f9dd2cee6"
+        },
+        "nonvacuity": "x=y=(1, i) 满足两个独立性前提，因为实部和虚部分别迫使任一有理线性组合的两个系数为零。该例同时允许两对相同和对角下标。原式也有合格输入，例如 α=2、β=γ=3 的实对数比由唯一素因数分解可知不属于 ℚ。",
+        "preparer": "site-publication-d2b776e2a6b1d3e5648cef37dfa7c42f087b0e69",
+        "reviewer": "site-review-SQO6rcR4wHbRkWCPp0dAKD3Y5PxgLxpqnAiz6YAbBQI",
+        "source_sha256": "4a6facfbd85a47d5b77c252de86b99194fe75823b8b8d26e77173c6badf0a094",
+        "target_digest": "f2039852f07668a0720f8e03a65f4f1b77dfcf7ac8b53bf8e3501f2fbcdf3642"
+      },
       "source": {
         "authors": [
           "Theodor Schneider"
@@ -34,7 +58,7 @@
         "revision": "d2b776e2a6b1d3e5648cef37dfa7c42f087b0e69",
         "sha256": "4a6facfbd85a47d5b77c252de86b99194fe75823b8b8d26e77173c6badf0a094"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f2039852f07668a0720f8e03a65f4f1b77dfcf7ac8b53bf8e3501f2fbcdf3642"
     }
   }
